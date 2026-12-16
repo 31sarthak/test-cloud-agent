@@ -258,6 +258,19 @@
         saveTasks();
       }
 
+      const CLOUD_AGENT_TASK_TEXT = "Complete cloud-agent project";
+      const CLOUD_AGENT_INIT_KEY = "little-list-cloud-agent-initialized";
+      try {
+        if (!localStorage.getItem(CLOUD_AGENT_INIT_KEY) &&
+          !tasks.some(task => task.text === CLOUD_AGENT_TASK_TEXT)) {
+          tasks.push({ id: crypto.randomUUID(), text: CLOUD_AGENT_TASK_TEXT, completed: false });
+          saveTasks();
+        }
+        localStorage.setItem(CLOUD_AGENT_INIT_KEY, "1");
+      } catch (error) {
+        console.error("Could not initialize cloud-agent task.", error);
+      }
+
       function saveTasks() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
