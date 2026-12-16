@@ -253,6 +253,11 @@
         console.error("Could not load saved tasks.", error);
       }
 
+      if (tasks.length === 0) {
+        tasks.push({ id: crypto.randomUUID(), text: "Complete the project", completed: true });
+        saveTasks();
+      }
+
       function saveTasks() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
