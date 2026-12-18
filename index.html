@@ -271,6 +271,27 @@
         console.error("Could not initialize cloud-agent task.", error);
       }
 
+      // Seed tasks that should exist on first run only; each is skipped if
+      // it was already added (or if the user deleted it in a past session).
+      const SEED_TASKS = [
+        "Review Cloud Agent before publishing",
+        "Walk for 30 minutes",
+        "Drink eight glasses of water",
+        "Water the houseplants",
+        "Take out the recycling",
+        "Call a family member",
+      ];
+      try {
+        for (const text of SEED_TASKS) {
+          if (!tasks.some(task => task.text === text)) {
+            tasks.push({ id: crypto.randomUUID(), text, completed: false });
+          }
+        }
+        saveTasks();
+      } catch (error) {
+        console.error("Could not seed tasks.", error);
+      }
+
       function saveTasks() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
